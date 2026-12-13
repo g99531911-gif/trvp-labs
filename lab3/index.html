@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>ЛР №3 - Мир Земноводных (DOM)</title>
+    
+    <!-- 1. Подключение Bootstrap -->
+    <link rel="stylesheet" href="bootstrap.min.css">
+    
+    <!-- 2. Собственный файл стилей -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 3. Подключение сценария JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Шапка: компонент Navbar -->
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="logo.png" alt="Лого" width="30" height="30" class="d-inline-block align-top">
+                Мир Земноводных
+            </a>
+            <nav class="collapse navbar-collapse">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><a class="nav-link" href="#article-1" data-target="article-1">О щитоспинках</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#table-section" data-target="table-section">Таблица</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#survey-form" data-target="survey-form">Опрос</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="container my-5">
+        
+        <div class="row">
+            <!-- Статья (Раздел 1) -->
+            <article id="article-1" class="col-md-8 mb-5 page-section p-3 rounded">
+                <h2 class="display-4">Злая щитоспинка</h2>
+                <p class="lead">Интересный факт: их еще называют лягушками баджитами.</p>
+                <figure class="figure">
+                    <img src="photo.jpg" alt="Щитоспинка" class="figure-img img-fluid rounded border">
+                    <figcaption class="figure-caption text-center">Рис. 1. Внешний вид объекта исследования</figcaption>
+                </figure>
+            </article>
+
+            <!-- Боковая панель с тегом <aside> (Пункт 3 задания) -->
+            <div class="col-md-4 mb-5">
+                <aside class="card card-body mb-3 aside-clickable">
+                    <h4 class="card-title">Справка из энциклопедии</h4>
+                    <p class="card-text">Злая щитоспинка (Lepidobatrachus laevis) при опасности раздувается, широко открывает рот и издаёт пронзительный визг. Нажмите на этот блок, чтобы прочитать во всплывающем окне.</p>
+                </aside>
+                <aside class="card card-body aside-clickable">
+                    <h4 class="card-title">Среда обитания</h4>
+                    <p class="card-text">Обитает в пересыхающих водоёмах Южной Америки (Аргентина, Парагвай, Боливия). В засуху зарывается в ил и впадает в спячку.</p>
+                </aside>
+            </div>
+        </div>
+
+        <!-- Секция с таблицей (Раздел 2, Пункт 2 задания) -->
+        <section id="table-section" class="mb-5 page-section p-3 rounded">
+            <h3 class="mb-3">Характеристики видов</h3>
+            <p class="text-muted">Нажмите на заголовок любого столбца, чтобы выделить ячейки тенью:</p>
+            <div class="table-responsive">
+                <table id="species-table" class="table table-striped table-hover table-bordered">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Вид</th>
+                            <th>Регион</th>
+                            <th>Длина (см)</th>
+                            <th>Вес (г)</th>
+                            <th>Среда</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>Щитоспинка</th>
+                            <td>Аргентина</td>
+                            <td>12</td>
+                            <td>300</td>
+                            <td>Болота</td>
+                            <td>Нормальный</td>
+                        </tr>
+                        <tr>
+                            <th>Квакша</th>
+                            <td>Европа</td>
+                            <td>5</td>
+                            <td>20</td>
+                            <td>Леса</td>
+                            <td>Нормальный</td>
+                        </tr>
+                        <tr>
+                            <th>Жаба Ага</th>
+                            <td>Австралия</td>
+                            <td>20</td>
+                            <td>1500</td>
+                            <td>Повсеместно</td>
+                            <td>Много</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Медиа-контент -->
+        <section class="row mb-5">
+            <div class="col-md-6 mb-3">
+                <div class="card card-body h-100">
+                    <h3>Голоса природы</h3>
+                    <audio controls src="music.mp3" class="w-100 mt-2"></audio>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card card-body h-100">
+                    <h3>Жизнь в пруду</h3>
+                    <video controls class="w-100 mt-2">
+                        <source src="clip.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <!-- Опросная форма (Раздел 3, Пункт 4 задания) -->
+        <section id="survey-form" class="card page-section">
+            <div class="card-body">
+                <h2 class="card-title">Опрос</h2>
+                <form id="feedback-form" action="#">
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="user-name">Имя</label>
+                            <input type="text" id="user-name" class="form-control" name="n">
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="user-email">Email</label>
+                            <input type="email" id="user-email" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="user-review">Отзыв</label>
+                        <textarea id="user-review" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <input type="reset" class="btn btn-outline-danger btn-lg mr-2" value="Сбросить">
+                    <input type="submit" class="btn btn-success btn-lg" value="Отправить">
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>О сайте</h5>
+                    <p>Лабораторная работа №3 (DOM и JavaScript)</p>
+                </div>
+                <div class="col-md-6 text-md-right">
+                    <h5>Информация</h5>
+                    <ul class="list-unstyled">
+                        <li>Правила использования</li>
+                        <li>Лицензия</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
