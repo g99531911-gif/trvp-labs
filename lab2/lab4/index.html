@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа №4 — Записная книжка – органайзер</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <h1>Записная книжка – органайзер</h1>
+
+        <div class="organizer-wrapper">
+            <!-- Левая часть: Календарь -->
+            <div class="calendar-card">
+                <div class="calendar-header">
+                    <button id="prev-month-btn" title="Предыдущий месяц">&#9664;</button>
+                    <h2 id="month-year-title">Месяц Год</h2>
+                    <button id="next-month-btn" title="Следующий месяц">&#9654;</button>
+                </div>
+
+                <table class="calendar-table">
+                    <thead>
+                        <tr>
+                            <th>Пн</th>
+                            <th>Вт</th>
+                            <th>Ср</th>
+                            <th>Чт</th>
+                            <th>Пт</th>
+                            <th>Сб</th>
+                            <th>Вс</th>
+                        </tr>
+                    </thead>
+                    <tbody id="calendar-body">
+                        <!-- Сетка дней формируется динамически через JavaScript -->
+                    </tbody>
+                </table>
+
+                <div class="legend">
+                    <span><i class="legend-today"></i> Сегодня</span>
+                    <span><i class="legend-has-tasks"></i> Есть дела</span>
+                    <span><i class="legend-selected"></i> Выбранный день</span>
+                </div>
+            </div>
+
+            <!-- Правая часть: Список дел на выбранную дату -->
+            <div class="tasks-card">
+                <h2 id="selected-date-title">Выберите дату в календаре</h2>
+
+                <div id="tasks-container">
+                    <p class="no-plans">Планов нет</p>
+                </div>
+
+                <form id="add-task-form" class="add-task-form">
+                    <input type="text" id="new-task-input" placeholder="Введите новое дело..." required>
+                    <button type="submit">Добавить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
